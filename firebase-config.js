@@ -2,15 +2,20 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.1/fireba
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore.js";
 import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-auth.js";
 
-const firebaseConfig = {
-    apiKey: "AIzaSyBxhDy4I4HZnqOAvwWE3JyjYsuy_Tg86xE",
-    authDomain: "tfp-form.firebaseapp.com",
-    projectId: "tfp-form",
-    storageBucket: "tfp-form.firebasestorage.app",
-    messagingSenderId: "542082314917",
-    appId: "1:542082314917:web:5d3a750950a8ac4fd0d34c",
-    measurementId: "G-4VRZRBDHY2"
-};
+let firebaseConfig;
+try {
+    const response = await fetch('/api/firebase-config');
+    firebaseConfig = await response.json();
+} catch {
+    firebaseConfig = {
+        apiKey: "demo-api-key",
+        authDomain: "demo-project.firebaseapp.com",
+        projectId: "demo-project",
+        storageBucket: "demo-project.firebasestorage.app",
+        messagingSenderId: "000000000000",
+        appId: "1:000000000000:web:0000000000000000000000"
+    };
+}
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
